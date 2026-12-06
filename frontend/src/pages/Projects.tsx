@@ -126,6 +126,7 @@ function Projects() {
             />
 
             <select
+                aria-label="Filtrer par statut"
                 value={status}
                 onChange={(e) => {
                     setStatus(e.target.value as ProjectStatus | "");
