@@ -1,9 +1,10 @@
+
 import { http, HttpResponse } from "msw";
 import type { ProjectInput } from "../types/Project";
 
 const API_URL = "http://localhost:8080/api/projects";
 
-const mockProjects = [
+const initialProjects = [
     {
         id: 1,
         name: "Project Alpha",
@@ -20,12 +21,17 @@ const mockProjects = [
     }
 ];
 
-export const handlers = [
+let mockProjects = [...initialProjects];
+let nextId = 3;
 
-    // GET /api/projects : récupération avec pagination et filtres
+export const resetMockProjects = () => {
+    mockProjects = [...initialProjects];
+    nextId = 3;
+};
+
+export const handlers = [
     http.get(API_URL, ({ request }) => {
         const url = new URL(request.url);
-
         const page = Number(url.searchParams.get("page") ?? 0);
         const size = Number(url.searchParams.get("size") ?? 10);
         const keyword = url.searchParams.get("keyword")?.toLowerCase();
@@ -48,13 +54,9 @@ export const handlers = [
 
         const totalElements = filteredProjects.length;
         const totalPages = Math.ceil(totalElements / size);
-        const content = filteredProjects.slice(
-            page * size,
-            (page + 1) * size
-        );
 
         return HttpResponse.json({
-            content,
+            content: filteredProjects.slice(page * size, (page + 1) * size),
             totalPages,
             totalElements,
             number: page,
@@ -64,11 +66,10 @@ export const handlers = [
         });
     }),
 
-    // GET /api/projects/:id
     http.get(`${API_URL}/:id`, ({ params }) => {
-        const id = Number(params.id);
-
-        const project = mockProjects.find(project => project.id === id);
+        const project = mockProjects.find(
+            project => project.id === Number(params.id)
+        );
 
         if (!project) {
             return HttpResponse.json(
@@ -80,49 +81,53 @@ export const handlers = [
         return HttpResponse.json(project);
     }),
 
-    // POST /api/projects
     http.post(API_URL, async ({ request }) => {
         const body = await request.json() as ProjectInput;
 
-        return HttpResponse.json({
-            id: 3,
+        const newProject = {
+            id: nextId++,
             ...body,
-            createdAt: "2026-01-17T10:00:00"
-        }, { status: 201 });
+            createdAt: new Date().toISOString()
+        };
+
+        mockProjects.push(newProject);
+
+        return HttpResponse.json(newProject, { status: 201 });
     }),
 
-    // PUT /api/projects/:id
     http.put(`${API_URL}/:id`, async ({ params, request }) => {
         const id = Number(params.id);
+        const index = mockProjects.findIndex(project => project.id === id);
+
+        if (index === -1) {
+            return HttpResponse.json(
+                { message: "Project not found" },
+                { status: 404 }
+            );
+        }
+
         const body = await request.json() as ProjectInput;
 
-        const project = mockProjects.find(project => project.id === id);
-
-        if (!project) {
-            return HttpResponse.json(
-                { message: "Project not found" },
-                { status: 404 }
-            );
-        }
-
-        return HttpResponse.json({
-            ...project,
+        mockProjects[index] = {
+            ...mockProjects[index],
             ...body
-        });
+        };
+
+        return HttpResponse.json(mockProjects[index]);
     }),
 
-    // DELETE /api/projects/:id
     http.delete(`${API_URL}/:id`, ({ params }) => {
         const id = Number(params.id);
+        const index = mockProjects.findIndex(project => project.id === id);
 
-        const project = mockProjects.find(project => project.id === id);
-
-        if (!project) {
+        if (index === -1) {
             return HttpResponse.json(
                 { message: "Project not found" },
                 { status: 404 }
             );
         }
+
+        mockProjects = mockProjects.filter(project => project.id !== id);
 
         return new HttpResponse(null, { status: 204 });
     })
