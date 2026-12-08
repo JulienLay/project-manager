@@ -2,17 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import ProjectCard from "../components/projects/ProjectCard";
 import ProjectForm from "../components/projects/ProjectForm";
-import {
-    getProjects,
-    createProject,
-    updateProject,
-    deleteProject
-} from "../services/projectService";
-import type {
-    Project,
-    ProjectInput,
-    ProjectStatus
-} from "../types/Project";
+import { getProjects, createProject, updateProject, deleteProject } from "../services/projectService";
+import type { Project, ProjectInput, ProjectStatus } from "../types/Project";
 import ErrorMessage from "../components/common/ErrorMessage";
 
 function Projects() {

@@ -87,7 +87,7 @@ describe("Projects", () => {
         ).toBeInTheDocument();
     });
 
-    it("should display error message when loading fails", async () => {
+    it("should display error message when API loading fails", async () => {
         vi.mocked(getProjects).mockRejectedValue(new Error("API error"));
 
         render(<Projects />);

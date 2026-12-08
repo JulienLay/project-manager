@@ -21,7 +21,6 @@ describe("ProjectForm", () => {
         expect(screen.getByLabelText("Statut")).toHaveValue("PLANNED");
         expect(screen.getByRole("button", { name: "Créer le projet" })).toBeInTheDocument();
     });
-
     
     it("should allow entering project information", async () => {
 
