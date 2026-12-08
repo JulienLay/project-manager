@@ -12,6 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.test.context.support.WithMockUser;
 
 import java.util.List;
 
@@ -19,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -41,7 +43,10 @@ class ProjectIntegrationTest {
         Project savedProject = projectRepository.save(project);
 
         // When : exécution de la requête HTTP
-        ResultActions response = mockMvc.perform(get("/api/projects/" + savedProject.getId()));
+        ResultActions response = mockMvc.perform(
+                get("/api/projects/" + savedProject.getId())
+                        .with(user("test"))
+        );
 
         // Then : vérification de la réponse HTTP et du résultat JSON
         response.andExpect(status().isOk())
@@ -56,14 +61,15 @@ class ProjectIntegrationTest {
 
         // When : exécution de la requête HTTP
         mockMvc.perform(post("/api/projects")
+                        .with(user("test"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {
-                                    "name": "Projet intégration",
-                                    "description": "Test d'intégration PostgreSQL",
-                                    "status": "PLANNED"
-                                }
-                                """))
+            {
+                "name": "Projet intégration",
+                "description": "Test d'intégration PostgreSQL",
+                "status": "PLANNED"
+            }
+            """))
 
                 // Then : vérification de la réponse HTTP et du résultat JSON
                 .andExpect(status().isOk())
@@ -90,14 +96,15 @@ class ProjectIntegrationTest {
 
         // When : exécution de la requête HTTP
         mockMvc.perform(put("/api/projects/" + savedProject.getId())
+                        .with(user("test"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {
-                                    "name": "Nouveau nom",
-                                    "description": "Nouvelle description",
-                                    "status": "IN_PROGRESS"
-                                }
-                                """))
+            {
+                "name": "Nouveau nom",
+                "description": "Nouvelle description",
+                "status": "IN_PROGRESS"
+            }
+            """))
 
                 // Then : vérification de la réponse HTTP et du résultat JSON
                 .andExpect(status().isOk())
@@ -123,7 +130,8 @@ class ProjectIntegrationTest {
         Project savedProject = projectRepository.save(project);
 
         // When : exécution de la requête HTTP
-        ResultActions response = mockMvc.perform(delete("/api/projects/" + savedProject.getId()));
+        ResultActions response = mockMvc.perform(delete("/api/projects/" + savedProject.getId())
+                .with(user("test")));
 
         // Then : vérification de la réponse HTTP
         response.andExpect(status().isOk());
