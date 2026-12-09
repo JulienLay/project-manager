@@ -1,0 +1,73 @@
+package com.projectmanager.backend.security;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class JwtServiceTest {
+
+    private JwtService jwtService;
+
+    @BeforeEach
+    void setUp() {
+        jwtService = new JwtService();
+
+        ReflectionTestUtils.setField(
+                jwtService,
+                "secret",
+                "VGhpc0lzQVNlY3JldEtleUZvclRlc3RzMTIzNDU2Nzg5MDE="
+        );
+    }
+
+    @Test
+    void shouldGenerateAndExtractUsername() {
+        // Given
+        String email = "test@example.com";
+
+        // When
+        String token = jwtService.generateToken(email);
+        String extractedEmail = jwtService.extractUsername(token);
+
+        // Then
+        assertEquals(email, extractedEmail);
+    }
+
+    @Test
+    void shouldValidateTokenForCorrectUser() {
+        // Given
+        String email = "test@example.com";
+        String token = jwtService.generateToken(email);
+
+        UserDetails userDetails = User.withUsername(email)
+                .password("password")
+                .roles("USER")
+                .build();
+
+        // When
+        boolean result = jwtService.isTokenValid(token, userDetails);
+
+        // Then
+        assertTrue(result);
+    }
+
+    @Test
+    void shouldRejectTokenForAnotherUser() {
+        // Given
+        String token = jwtService.generateToken("test@example.com");
+
+        UserDetails anotherUser = User.withUsername("another@example.com")
+                .password("password")
+                .roles("USER")
+                .build();
+
+        // When
+        boolean result = jwtService.isTokenValid(token, anotherUser);
+
+        // Then
+        assertFalse(result);
+    }
+}

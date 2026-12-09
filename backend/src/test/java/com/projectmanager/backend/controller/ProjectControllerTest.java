@@ -4,6 +4,7 @@ package com.projectmanager.backend.controller;
 import com.projectmanager.backend.entity.Project;
 import com.projectmanager.backend.enums.ProjectStatus;
 import com.projectmanager.backend.exception.ResourceNotFoundException;
+import com.projectmanager.backend.security.JwtService;
 import com.projectmanager.backend.service.ProjectService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -37,6 +39,12 @@ public class ProjectControllerTest {
 
     @MockitoBean
     ProjectService projectService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private UserDetailsService userDetailsService;
 
     @Test
     void shouldReturnAllProjects() throws Exception {

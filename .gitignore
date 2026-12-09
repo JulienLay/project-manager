@@ -8,6 +8,7 @@ backend/.mvn/wrapper/maven-wrapper.jar
 
 # Backend configuration containing local credentials
 backend/src/main/resources/application.properties
+backend/src/test/resources/application.properties
 
 # Frontend - Node / React
 frontend/node_modules/

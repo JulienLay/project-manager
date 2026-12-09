@@ -1,9 +1,12 @@
 package com.projectmanager.backend.controller;
 
+import com.projectmanager.backend.security.JwtService;
+import com.projectmanager.backend.service.AuthService;
 import com.projectmanager.backend.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import com.projectmanager.backend.dto.UserResponse;
@@ -18,6 +21,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.never;
 import static org.mockito.ArgumentMatchers.anyString;
 
+
 @WebMvcTest(AuthController.class)
 class AuthControllerTest {
 
@@ -26,6 +30,15 @@ class AuthControllerTest {
 
     @MockitoBean
     private UserService userService;
+
+    @MockitoBean
+    private AuthService authService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private UserDetailsService userDetailsService;
 
     @Test
     void shouldRegisterUserSuccessfully() throws Exception {

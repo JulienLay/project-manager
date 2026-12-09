@@ -1,5 +1,7 @@
 package com.projectmanager.backend.controller;
 
+import com.projectmanager.backend.dto.LoginRequest;
+import com.projectmanager.backend.service.AuthService;
 import com.projectmanager.backend.service.UserService;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,9 +18,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class AuthController {
 
     private final UserService userService;
+    private final AuthService authService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, AuthService authService) {
         this.userService = userService;
+        this.authService = authService;
     }
 
     @PostMapping("/register")
@@ -29,5 +33,12 @@ public class AuthController {
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    // Authentifie l'utilisateur et renvoie son JWT
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@Valid @RequestBody LoginRequest request) {
+        String token = authService.authenticate(request);
+        return ResponseEntity.ok(token);
     }
 }
