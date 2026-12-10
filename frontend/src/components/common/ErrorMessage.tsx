@@ -1,13 +1,13 @@
 interface ErrorMessageProps {
-    message: string;
+  message: string;
 }
 
 function ErrorMessage({ message }: ErrorMessageProps) {
-    return (
-        <p className="error-message">
-            {message}
-        </p>
-    );
+  return (
+    <p className="error-message" role="alert">
+      {message}
+    </p>
+  );
 }
 
 export default ErrorMessage;

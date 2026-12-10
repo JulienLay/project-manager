@@ -5,44 +5,34 @@ import Login from "./pages/Login";
 import { useAuth } from "./contexts/AuthContext";
 
 function App() {
-    const { isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuth();
 
-    return (
-        <Routes>
-            <Route
-                path="/login"
-                element={
-                    isAuthenticated
-                        ? <Navigate to="/projects" replace />
-                        : <Login />
-                }
-            />
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          isAuthenticated ? <Navigate to="/projects" replace /> : <Login />
+        }
+      />
 
-            <Route
-                path="/projects"
-                element={
-                    isAuthenticated
-                        ? <Projects />
-                        : <Navigate to="/login" replace />
-                }
-            />
+      <Route
+        path="/projects"
+        element={
+          isAuthenticated ? <Projects /> : <Navigate to="/login" replace />
+        }
+      />
 
-            <Route
-                path="/"
-                element={
-                    <Navigate
-                        to={isAuthenticated ? "/projects" : "/login"}
-                        replace
-                    />
-                }
-            />
+      <Route
+        path="/"
+        element={
+          <Navigate to={isAuthenticated ? "/projects" : "/login"} replace />
+        }
+      />
 
-            <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-            />
-        </Routes>
-    );
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
 
 export default App;
