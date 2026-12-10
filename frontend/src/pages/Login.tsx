@@ -28,38 +28,51 @@ function Login() {
   };
 
   return (
-    <main>
-      <h1>Connexion</h1>
+    <main className="login-page">
+      <section className="login-card">
+        <h1>Connexion</h1>
+        <p className="login-subtitle">
+          Connectez-vous pour accéder à vos projets.
+        </p>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </div>
+        <form className="login-form" onSubmit={handleSubmit}>
+          <div className="login-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="exemple@email.com"
+              autoComplete="email"
+              required
+            />
+          </div>
 
-        <div>
-          <label htmlFor="password">Mot de passe</label>
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </div>
+          <div className="login-field">
+            <label htmlFor="password">Mot de passe</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Votre mot de passe"
+              autoComplete="current-password"
+              required
+            />
+          </div>
 
-        {error && <p role="alert">{error}</p>}
+          {error && (
+            <p className="login-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Connexion..." : "Se connecter"}
-        </button>
-      </form>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? "Connexion..." : "Se connecter"}
+          </button>
+        </form>
+      </section>
     </main>
   );
 }
