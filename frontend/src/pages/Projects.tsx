@@ -1,12 +1,21 @@
-
 import { useCallback, useEffect, useState } from "react";
 import ProjectCard from "../components/projects/ProjectCard";
 import ProjectForm from "../components/projects/ProjectForm";
 import { getProjects, createProject, updateProject, deleteProject } from "../services/projectService";
 import type { Project, ProjectInput, ProjectStatus } from "../types/Project";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 import ErrorMessage from "../components/common/ErrorMessage";
 
 function Projects() {
+    const { signOut } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        signOut();
+        navigate("/login");
+    };
+
     const [projects, setProjects] = useState<Project[]>([]);
     const [loading, setLoading] = useState(true);
     const [hasLoaded, setHasLoaded] = useState(false);
@@ -104,7 +113,16 @@ function Projects() {
 
     return (
         <main className="projects-page">
-            <h1>Mes projets</h1>
+            <header className="projects-header">
+                <h1>Mes projets</h1>
+
+                <button
+                    className="logout-button"
+                    onClick={handleLogout}
+                >
+                    Se déconnecter
+                </button>
+            </header>
 
             <input
                 type="text"

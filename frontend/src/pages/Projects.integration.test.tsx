@@ -4,8 +4,20 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { server } from "../test/server";
 import Projects from "./Projects";
+import { MemoryRouter } from "react-router-dom";
+import { AuthProvider } from "../contexts/AuthContext";
 
 const API_URL = "http://localhost:8080/api/projects";
+
+const renderProjects = () => {
+    return render(
+        <MemoryRouter>
+            <AuthProvider>
+                <Projects />
+            </AuthProvider>
+        </MemoryRouter>
+    );
+};
 
 describe("Projects integration", () => {
     beforeEach(() => {
@@ -18,7 +30,7 @@ describe("Projects integration", () => {
 
     it("should load and display projects from the API", async () => {
         // Given: la page Projects est affichée
-        render(<Projects />);
+        renderProjects();
 
         // Then: les projets reçus de l'API sont affichés
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
@@ -46,7 +58,7 @@ describe("Projects integration", () => {
         );
 
         // When: la page est affichée
-        render(<Projects />);
+        renderProjects();
 
         // Then: le message indiquant l'absence de projets apparaît
         expect(
@@ -63,7 +75,7 @@ describe("Projects integration", () => {
         );
 
         // When: la page est affichée
-        render(<Projects />);
+        renderProjects();
 
         // Then: un message d'erreur apparaît
         expect(
@@ -74,7 +86,7 @@ describe("Projects integration", () => {
     it("should filter projects by status", async () => {
         // Given: les projets sont chargés
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 
@@ -95,7 +107,7 @@ describe("Projects integration", () => {
     it("should filter projects by keyword", async () => {
         // Given: les projets sont chargés
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 
@@ -116,7 +128,7 @@ describe("Projects integration", () => {
     it("should create a project", async () => {
         // Given: la page est chargée
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 
@@ -137,7 +149,7 @@ describe("Projects integration", () => {
     it("should update a project", async () => {
         // Given: les projets sont chargés
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 
@@ -170,7 +182,7 @@ describe("Projects integration", () => {
     it("should delete a project when the user confirms", async () => {
         // Given: les projets sont chargés
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 
@@ -196,7 +208,7 @@ describe("Projects integration", () => {
         vi.mocked(window.confirm).mockReturnValue(false);
 
         const user = userEvent.setup();
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
 

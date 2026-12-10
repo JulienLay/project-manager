@@ -1,10 +1,11 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Projects from "./Projects";
 import { getProjects, createProject, updateProject, deleteProject } from "../services/projectService";
 import type { Project } from "../types/Project";
+import { MemoryRouter } from "react-router-dom";
+import { AuthProvider } from "../contexts/AuthContext";
 
 // Mock du service API
 vi.mock("../services/projectService", () => ({
@@ -32,6 +33,16 @@ const mockProjects: Project[] = [
     }
 ];
 
+const renderProjects = () => {
+    return render(
+        <MemoryRouter>
+            <AuthProvider>
+                <Projects />
+            </AuthProvider>
+        </MemoryRouter>
+    );
+};
+
 describe("Projects", () => {
 
     beforeEach(() => {
@@ -52,7 +63,7 @@ describe("Projects", () => {
     it("should display loading message initially", () => {
         vi.mocked(getProjects).mockReturnValue(new Promise(() => {}));
 
-        render(<Projects />);
+        renderProjects();
 
         expect(
             screen.getByText("Chargement des projets...")
@@ -60,7 +71,7 @@ describe("Projects", () => {
     });
 
     it("should display projects after loading", async () => {
-        render(<Projects />);
+        renderProjects();
 
         expect(await screen.findByText("Project Alpha")).toBeInTheDocument();
         expect(screen.getByText("Project Beta")).toBeInTheDocument();
@@ -80,7 +91,7 @@ describe("Projects", () => {
             last: true
         });
 
-        render(<Projects />);
+        renderProjects();
 
         expect(
             await screen.findByText("Aucun projet pour le moment.")
@@ -90,7 +101,7 @@ describe("Projects", () => {
     it("should display error message when API loading fails", async () => {
         vi.mocked(getProjects).mockRejectedValue(new Error("API error"));
 
-        render(<Projects />);
+        renderProjects();
 
         expect(
             await screen.findByText("Impossible de charger les projets.")
@@ -100,7 +111,7 @@ describe("Projects", () => {
     it("should filter projects by keyword", async () => {
         const user = userEvent.setup();
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -124,7 +135,7 @@ describe("Projects", () => {
     it("should filter projects by status", async () => {
         const user = userEvent.setup();
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -154,7 +165,7 @@ describe("Projects", () => {
             createdAt: "2026-01-17T10:00:00"
         });
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -191,7 +202,7 @@ describe("Projects", () => {
             name: "Project Alpha Updated"
         });
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -230,7 +241,7 @@ describe("Projects", () => {
         vi.spyOn(window, "confirm").mockReturnValue(true);
         vi.mocked(deleteProject).mockResolvedValue(undefined);
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -256,7 +267,7 @@ describe("Projects", () => {
 
         vi.spyOn(window, "confirm").mockReturnValue(false);
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -276,7 +287,7 @@ describe("Projects", () => {
 
         vi.mocked(createProject).mockRejectedValue(new Error("API error"));
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -299,7 +310,7 @@ describe("Projects", () => {
 
         vi.mocked(updateProject).mockRejectedValue(new Error("API error"));
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -330,7 +341,7 @@ describe("Projects", () => {
         vi.spyOn(window, "confirm").mockReturnValue(true);
         vi.mocked(deleteProject).mockRejectedValue(new Error("API error"));
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -368,7 +379,7 @@ describe("Projects", () => {
                 last: true
             });
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -413,7 +424,7 @@ describe("Projects", () => {
                 last: false
             });
 
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 
@@ -430,7 +441,7 @@ describe("Projects", () => {
     });
 
     it("should disable pagination buttons at boundaries", async () => {
-        render(<Projects />);
+        renderProjects();
 
         await screen.findByText("Project Alpha");
 

@@ -1,6 +1,6 @@
-import type { Project, ProjectInput, ProjectStatus, PageResponse } from "../types/Project";
 
-const API_URL = "http://localhost:8080/api/projects";
+import type { Project, ProjectInput, ProjectStatus, PageResponse } from "../types/Project";
+import { apiFetch } from "./api";
 
 const checkResponse = (response: Response): void => {
     if (!response.ok) {
@@ -27,7 +27,7 @@ export const getProjects = async (
         params.set("status", status);
     }
 
-    const response = await fetch(`${API_URL}?${params.toString()}`);
+    const response = await apiFetch(`/api/projects?${params.toString()}`);
 
     checkResponse(response);
 
@@ -35,7 +35,7 @@ export const getProjects = async (
 };
 
 export const getProjectById = async (id: number): Promise<Project> => {
-    const response = await fetch(`${API_URL}/${id}`);
+    const response = await apiFetch(`/api/projects/${id}`);
 
     checkResponse(response);
 
@@ -43,11 +43,8 @@ export const getProjectById = async (id: number): Promise<Project> => {
 };
 
 export const createProject = async (project: ProjectInput): Promise<Project> => {
-    const response = await fetch(API_URL, {
+    const response = await apiFetch("/api/projects", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(project)
     });
 
@@ -57,11 +54,8 @@ export const createProject = async (project: ProjectInput): Promise<Project> => 
 };
 
 export const updateProject = async (id: number, project: ProjectInput): Promise<Project> => {
-    const response = await fetch(`${API_URL}/${id}`, {
+    const response = await apiFetch(`/api/projects/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(project)
     });
 
@@ -71,7 +65,7 @@ export const updateProject = async (id: number, project: ProjectInput): Promise<
 };
 
 export const deleteProject = async (id: number): Promise<void> => {
-    const response = await fetch(`${API_URL}/${id}`, {
+    const response = await apiFetch(`/api/projects/${id}`, {
         method: "DELETE"
     });
 
