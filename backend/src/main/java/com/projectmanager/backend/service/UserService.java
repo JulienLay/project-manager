@@ -19,13 +19,10 @@ public class UserService {
     }
 
     public UserResponse register(String email, String password) {
-
-        // Given: vérifier que l'email n'est pas déjà utilisé
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("Email already exists");
         }
 
-        // When: créer l'utilisateur et hacher son mot de passe
         User user = new User();
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
@@ -33,7 +30,6 @@ public class UserService {
 
         User savedUser = userRepository.save(user);
 
-        // Then: construire la réponse sans exposer le mot de passe
         return new UserResponse(
                 savedUser.getId(),
                 savedUser.getEmail(),

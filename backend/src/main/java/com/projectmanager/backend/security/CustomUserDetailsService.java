@@ -18,13 +18,11 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) {
-        // Given: rechercher l'utilisateur avec son email
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new UsernameNotFoundException("User not found: " + email)
                 );
 
-        // When / Then: convertir l'utilisateur en UserDetails
         return new CustomUserDetails(user);
     }
 }
