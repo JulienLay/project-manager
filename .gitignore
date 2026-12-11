@@ -23,3 +23,10 @@ frontend/coverage/
 
 # Logs
 *.log
+
+# SonarQube
+backend/.sonar/
+token_sqb.txt
+
+# Backend - SonarQube
+backend/.scannerwork/
