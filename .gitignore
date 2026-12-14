@@ -20,6 +20,8 @@ frontend/coverage/
 .env.*
 !.env.example
 
+# VS CODE
+#.vscode/
 
 # Logs
 *.log
