@@ -18,7 +18,7 @@ function Projects() {
 
   const handleLogout = () => {
     signOut();
-    navigate("/login");
+    void navigate("/login");
   };
 
   const [projects, setProjects] = useState<Project[]>([]);
@@ -70,7 +70,7 @@ function Projects() {
   }, [keyword]);
 
   useEffect(() => {
-    loadProjects();
+    void loadProjects();
   }, [loadProjects]);
 
   const handleCreateProject = async (project: ProjectInput) => {

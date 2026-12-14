@@ -30,3 +30,6 @@ token_sqb.txt
 
 # Backend - SonarQube
 backend/.scannerwork/
+
+# SonarQube Scanner
+.scannerwork/

@@ -19,7 +19,7 @@ function Login() {
 
     try {
       await signIn({ email, password });
-      navigate("/projects");
+      void navigate("/projects");
     } catch {
       setError("Email ou mot de passe incorrect.");
     } finally {
