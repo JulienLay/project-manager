@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import type { ProjectInput } from "../types/Project";
 
-const API_URL = "http://localhost:8080/api/projects";
+const API_URL = "*/api/projects";
 
 const initialProjects = [
   {

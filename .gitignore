@@ -33,3 +33,6 @@ backend/.scannerwork/
 
 # SonarQube Scanner
 .scannerwork/
+
+# Database backups
+database/backups/

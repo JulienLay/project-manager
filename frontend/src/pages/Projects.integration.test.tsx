@@ -7,7 +7,7 @@ import Projects from "./Projects";
 import { MemoryRouter } from "react-router-dom";
 import { AuthProvider } from "../contexts/AuthContext";
 
-const API_URL = "http://localhost:8080/api/projects";
+const API_URL = "*/api/projects";
 
 const renderProjects = () => {
   return render(
