@@ -97,7 +97,9 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./backend
-          tags: ghcr.io/julienlay/project-manager-backend:latest
+          tags: |
+            ghcr.io/julienlay/project-manager-backend:latest
+            ghcr.io/julienlay/project-manager-backend:sha-${{ github.sha }}
           push: true
           cache-from: type=gha,scope=backend
           cache-to: type=gha,scope=backend,mode=max
@@ -106,7 +108,9 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
-          tags: ghcr.io/julienlay/project-manager-frontend:latest
+          tags: |
+            ghcr.io/julienlay/project-manager-frontend:latest
+            ghcr.io/julienlay/project-manager-frontend:sha-${{ github.sha }}
           push: true
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,scope=frontend,mode=max
