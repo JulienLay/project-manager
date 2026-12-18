@@ -95,8 +95,11 @@ jobs:
           import base64
           import urllib.request
 
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          url += "&audience=sts.amazonaws.com"
+
           request = urllib.request.Request(
-              os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"],
+              url,
               headers={
                   "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
               }
