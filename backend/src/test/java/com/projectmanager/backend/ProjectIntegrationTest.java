@@ -2,6 +2,7 @@
 package com.projectmanager.backend;
 
 import com.projectmanager.backend.entity.Project;
+import com.projectmanager.backend.enums.ProjectPriority;
 import com.projectmanager.backend.enums.ProjectStatus;
 import com.projectmanager.backend.repository.ProjectRepository;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,7 @@ class ProjectIntegrationTest {
         project.setName("Projet GET");
         project.setDescription("Test récupération");
         project.setStatus(ProjectStatus.PLANNED);
+        project.setPriority(ProjectPriority.LOW);
         Project savedProject = projectRepository.save(project);
 
         // When : exécution de la requête HTTP
@@ -52,7 +54,8 @@ class ProjectIntegrationTest {
         response.andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Projet GET"))
                 .andExpect(jsonPath("$.description").value("Test récupération"))
-                .andExpect(jsonPath("$.status").value("PLANNED"));
+                .andExpect(jsonPath("$.status").value("PLANNED"))
+                .andExpect(jsonPath("$.priority").value("LOW"));
     }
 
     @Test
@@ -67,7 +70,8 @@ class ProjectIntegrationTest {
             {
                 "name": "Projet intégration",
                 "description": "Test d'intégration PostgreSQL",
-                "status": "PLANNED"
+                "status": "PLANNED",
+                "priority": "HIGH"
             }
             """))
 
@@ -75,7 +79,8 @@ class ProjectIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Projet intégration"))
                 .andExpect(jsonPath("$.description").value("Test d'intégration PostgreSQL"))
-                .andExpect(jsonPath("$.status").value("PLANNED"));
+                .andExpect(jsonPath("$.status").value("PLANNED"))
+                .andExpect(jsonPath("$.priority").value("HIGH"));
 
         // Vérification de l'enregistrement en base de données
         List<Project> projects = projectRepository.findAll();
@@ -92,6 +97,7 @@ class ProjectIntegrationTest {
         project.setName("Ancien nom");
         project.setDescription("Ancienne description");
         project.setStatus(ProjectStatus.PLANNED);
+        project.setPriority(ProjectPriority.LOW);
         Project savedProject = projectRepository.save(project);
 
         // When : exécution de la requête HTTP
@@ -102,7 +108,8 @@ class ProjectIntegrationTest {
             {
                 "name": "Nouveau nom",
                 "description": "Nouvelle description",
-                "status": "IN_PROGRESS"
+                "status": "IN_PROGRESS",
+                "priority": "HIGH"
             }
             """))
 
@@ -110,7 +117,8 @@ class ProjectIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Nouveau nom"))
                 .andExpect(jsonPath("$.description").value("Nouvelle description"))
-                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
+                .andExpect(jsonPath("$.status").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$.priority").value("HIGH"));
 
         // Vérification de la mise à jour en base de données
         Project updatedProject = projectRepository.findById(savedProject.getId()).orElseThrow();
@@ -118,6 +126,7 @@ class ProjectIntegrationTest {
         assertEquals("Nouveau nom", updatedProject.getName());
         assertEquals("Nouvelle description", updatedProject.getDescription());
         assertEquals(ProjectStatus.IN_PROGRESS, updatedProject.getStatus());
+        assertEquals(ProjectPriority.HIGH, updatedProject.getPriority());
     }
 
     @Test

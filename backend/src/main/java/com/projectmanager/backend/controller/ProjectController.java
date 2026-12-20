@@ -28,6 +28,7 @@ public class ProjectController {
         response.setName(project.getName());
         response.setDescription(project.getDescription());
         response.setStatus(project.getStatus());
+        response.setPriority(project.getPriority());
         response.setCreatedAt(project.getCreatedAt());
         return response;
     }
@@ -53,6 +54,7 @@ public class ProjectController {
         newProject.setName(projectRequest.getName());
         newProject.setDescription(projectRequest.getDescription());
         newProject.setStatus(projectRequest.getStatus());
+        newProject.setPriority(projectRequest.getPriority());
         Project savedProject = projectService.createProject(newProject);
         return toProjectResponse(savedProject);
     }
@@ -63,6 +65,7 @@ public class ProjectController {
         projectDetails.setName(projectRequest.getName());
         projectDetails.setDescription(projectRequest.getDescription());
         projectDetails.setStatus(projectRequest.getStatus());
+        projectDetails.setPriority(projectRequest.getPriority());
         Project updatedProject = projectService.updateProject(id, projectDetails);
         return toProjectResponse(updatedProject);
     }

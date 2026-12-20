@@ -2,11 +2,13 @@
 package com.projectmanager.backend.controller;
 
 import com.projectmanager.backend.entity.Project;
+import com.projectmanager.backend.enums.ProjectPriority;
 import com.projectmanager.backend.enums.ProjectStatus;
 import com.projectmanager.backend.exception.ResourceNotFoundException;
 import com.projectmanager.backend.security.JwtService;
 import com.projectmanager.backend.service.ProjectService;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.data.domain.Page;
@@ -22,6 +24,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import java.util.List;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
@@ -137,6 +140,7 @@ public class ProjectControllerTest {
         projectResponse.setName("Projet Test");
         projectResponse.setDescription("Description Test");
         projectResponse.setStatus(ProjectStatus.PLANNED);
+        projectResponse.setPriority(ProjectPriority.HIGH);
 
         when(projectService.createProject(any(Project.class))).thenReturn(projectResponse);
 
@@ -145,7 +149,8 @@ public class ProjectControllerTest {
                 {
                     "name": "Projet Test",
                     "description": "Description Test",
-                    "status": "PLANNED"
+                    "status": "PLANNED",
+                    "priority": "HIGH"
                 }
                 """;
 
@@ -157,9 +162,69 @@ public class ProjectControllerTest {
         response.andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Projet Test"))
                 .andExpect(jsonPath("$.description").value("Description Test"))
-                .andExpect(jsonPath("$.status").value("PLANNED"));
+                .andExpect(jsonPath("$.status").value("PLANNED"))
+                .andExpect(jsonPath("$.priority").value("HIGH"));
 
         verify(projectService).createProject(any(Project.class));
+    }
+
+    @Test
+    void shouldCreateProjectWithDefaultPriority() throws Exception {
+        // Given : le service renvoie un projet avec la priorité par défaut
+        Project projectResponse = new Project();
+        projectResponse.setId(1L);
+        projectResponse.setName("Projet Test");
+        projectResponse.setDescription("Description Test");
+        projectResponse.setStatus(ProjectStatus.PLANNED);
+        projectResponse.setPriority(ProjectPriority.MEDIUM);
+
+        when(projectService.createProject(any(Project.class))).thenReturn(projectResponse);
+
+        // When : création sans préciser la priorité
+        String json = """
+            {
+                "name": "Projet Test",
+                "description": "Description Test",
+                "status": "PLANNED"
+            }
+            """;
+
+        ResultActions response = mockMvc.perform(post("/api/projects")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json));
+
+        // Then : la priorité renvoyée est MEDIUM
+        response.andExpect(status().isOk())
+                .andExpect(jsonPath("$.priority").value("MEDIUM"));
+
+        ArgumentCaptor<Project> projectCaptor = ArgumentCaptor.forClass(Project.class);
+
+        verify(projectService).createProject(projectCaptor.capture());
+
+        assertEquals(ProjectPriority.MEDIUM, projectCaptor.getValue().getPriority());
+    }
+
+    @Test
+    void shouldRejectInvalidPriority() throws Exception {
+        // Given : une priorité qui n'existe pas dans l'enum
+        String json = """
+            {
+                "name": "Projet Test",
+                "description": "Description Test",
+                "status": "PLANNED",
+                "priority": "URGENT"
+            }
+            """;
+
+        // When : envoi de la requête
+        ResultActions response = mockMvc.perform(post("/api/projects")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json));
+
+        // Then : la requête est rejetée
+        response.andExpect(status().isBadRequest());
+
+        verifyNoInteractions(projectService);
     }
 
     @Test
@@ -228,6 +293,7 @@ public class ProjectControllerTest {
         projectResponse.setName("Projet modifié");
         projectResponse.setDescription("Description modifiée");
         projectResponse.setStatus(ProjectStatus.IN_PROGRESS);
+        projectResponse.setPriority(ProjectPriority.LOW);
 
         when(projectService.updateProject(eq(1L), any(Project.class)))
                 .thenReturn(projectResponse);
@@ -237,7 +303,8 @@ public class ProjectControllerTest {
                 {
                     "name": "Projet modifié",
                     "description": "Description modifiée",
-                    "status": "IN_PROGRESS"
+                    "status": "IN_PROGRESS",
+                    "priority": "LOW"
                 }
                 """;
 
@@ -249,7 +316,8 @@ public class ProjectControllerTest {
         response.andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Projet modifié"))
                 .andExpect(jsonPath("$.description").value("Description modifiée"))
-                .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
+                .andExpect(jsonPath("$.status").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$.priority").value("LOW"));
 
         verify(projectService).updateProject(eq(1L), any(Project.class));
     }

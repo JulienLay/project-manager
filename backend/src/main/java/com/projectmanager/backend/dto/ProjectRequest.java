@@ -1,5 +1,6 @@
 package com.projectmanager.backend.dto;
 
+import com.projectmanager.backend.enums.ProjectPriority;
 import com.projectmanager.backend.enums.ProjectStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,6 +16,9 @@ public class ProjectRequest {
 
     @NotNull
     private ProjectStatus status;
+
+    @NotNull
+    private ProjectPriority priority = ProjectPriority.MEDIUM;
 
     public String getName() {
         return name;
@@ -38,5 +42,13 @@ public class ProjectRequest {
 
     public void setStatus(ProjectStatus status) {
         this.status = status;
+    }
+
+    public ProjectPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(ProjectPriority priority) {
+        this.priority = priority;
     }
 }

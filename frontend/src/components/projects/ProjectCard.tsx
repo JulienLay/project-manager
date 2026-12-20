@@ -18,6 +18,10 @@ function ProjectCard({ project, onEdit, onDelete }: ProjectCardProps) {
 
       <p>{project.description}</p>
 
+      <p className={`project-priority ${project.priority.toLowerCase()}`}>
+        Priorité : {project.priority}
+      </p>
+
       <small>
         Créé le : {new Date(project.createdAt).toLocaleDateString("fr-FR")}
       </small>

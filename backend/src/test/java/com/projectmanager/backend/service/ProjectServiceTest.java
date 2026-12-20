@@ -2,6 +2,7 @@
 package com.projectmanager.backend.service;
 
 import com.projectmanager.backend.entity.Project;
+import com.projectmanager.backend.enums.ProjectPriority;
 import com.projectmanager.backend.enums.ProjectStatus;
 import com.projectmanager.backend.exception.ResourceNotFoundException;
 import com.projectmanager.backend.repository.ProjectRepository;
@@ -185,12 +186,14 @@ class ProjectServiceTest {
         existingProject.setName("Ancien projet");
         existingProject.setDescription("Ancienne description");
         existingProject.setStatus(ProjectStatus.PLANNED);
+        existingProject.setPriority(ProjectPriority.LOW);
 
         Project projectDetails = new Project();
         projectDetails.setId(1L);
         projectDetails.setName("Nouveau projet");
         projectDetails.setDescription("Nouvelle description");
         projectDetails.setStatus(ProjectStatus.IN_PROGRESS);
+        projectDetails.setPriority(ProjectPriority.HIGH);
 
         when(projectRepository.findById(1L)).thenReturn(Optional.of(existingProject));
         when(projectRepository.save(existingProject)).thenReturn(existingProject);
@@ -202,6 +205,7 @@ class ProjectServiceTest {
         assertEquals("Nouveau projet", result.getName());
         assertEquals("Nouvelle description", result.getDescription());
         assertEquals(ProjectStatus.IN_PROGRESS, result.getStatus());
+        assertEquals(ProjectPriority.HIGH, result.getPriority());
         assertEquals(1L, result.getId());
         verify(projectRepository).save(existingProject);
     }

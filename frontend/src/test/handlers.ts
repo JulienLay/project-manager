@@ -10,6 +10,7 @@ const initialProjects = [
     description: "First test project",
     status: "IN_PROGRESS",
     createdAt: "2026-01-15T10:00:00",
+    priority: "MEDIUM",
   },
   {
     id: 2,
@@ -17,6 +18,7 @@ const initialProjects = [
     description: "Second test project",
     status: "PLANNED",
     createdAt: "2026-01-16T10:00:00",
+    priority: "MEDIUM",
   },
 ];
 

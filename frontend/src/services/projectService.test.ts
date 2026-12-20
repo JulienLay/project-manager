@@ -17,6 +17,7 @@ const projectInput: ProjectInput = {
   name: "Project Gamma",
   description: "Third test project",
   status: "PLANNED",
+  priority: "MEDIUM",
 };
 
 describe("projectService", () => {
@@ -119,6 +120,7 @@ describe("projectService", () => {
       name: "Project Alpha Updated",
       description: "Updated description",
       status: "COMPLETED",
+      priority: "MEDIUM",
     };
 
     const result = await updateProject(1, updatedProject);

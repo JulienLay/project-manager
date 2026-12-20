@@ -50,6 +50,7 @@ public class ProjectService {
         project.setName(projectDetails.getName());
         project.setDescription(projectDetails.getDescription());
         project.setStatus(projectDetails.getStatus());
+        project.setPriority(projectDetails.getPriority());
         return this.projectRepository.save(project);
     }
 

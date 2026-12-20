@@ -16,6 +16,7 @@ describe("ProjectForm", () => {
     expect(screen.getByLabelText("Nom du projet")).toHaveValue("");
     expect(screen.getByLabelText("Description")).toHaveValue("");
     expect(screen.getByLabelText("Statut")).toHaveValue("PLANNED");
+    expect(screen.getByLabelText("Priorité")).toHaveValue("MEDIUM");
     expect(
       screen.getByRole("button", { name: "Créer le projet" }),
     ).toBeInTheDocument();
@@ -34,9 +35,12 @@ describe("ProjectForm", () => {
 
     await user.selectOptions(screen.getByLabelText("Statut"), "IN_PROGRESS");
 
+    await user.selectOptions(screen.getByLabelText("Priorité"), "HIGH");
+
     expect(screen.getByLabelText("Nom du projet")).toHaveValue("Project Beta");
     expect(screen.getByLabelText("Description")).toHaveValue("A new project");
     expect(screen.getByLabelText("Statut")).toHaveValue("IN_PROGRESS");
+    expect(screen.getByLabelText("Priorité")).toHaveValue("HIGH");
   });
 
   it("should submit the form when the submit button is clicked", async () => {
@@ -54,6 +58,8 @@ describe("ProjectForm", () => {
 
     await user.selectOptions(screen.getByLabelText("Statut"), "IN_PROGRESS");
 
+    await user.selectOptions(screen.getByLabelText("Priorité"), "HIGH");
+
     await user.click(screen.getByRole("button", { name: "Créer le projet" }));
 
     expect(mockOnSubmit).toHaveBeenCalledOnce();
@@ -61,6 +67,7 @@ describe("ProjectForm", () => {
       name: "Project Beta",
       description: "A new project",
       status: "IN_PROGRESS",
+      priority: "HIGH",
     });
   });
 
@@ -103,6 +110,7 @@ describe("ProjectForm", () => {
       expect(screen.getByLabelText("Nom du projet")).toHaveValue("");
       expect(screen.getByLabelText("Description")).toHaveValue("");
       expect(screen.getByLabelText("Statut")).toHaveValue("PLANNED");
+      expect(screen.getByLabelText("Priorité")).toHaveValue("MEDIUM");
     });
   });
 
@@ -113,6 +121,7 @@ describe("ProjectForm", () => {
       description: "A test project",
       status: "IN_PROGRESS",
       createdAt: "2026-01-15T10:00:00",
+      priority: "HIGH",
     };
 
     const mockOnSubmit = vi.fn().mockResolvedValue(undefined);
@@ -131,6 +140,7 @@ describe("ProjectForm", () => {
     expect(screen.getByLabelText("Nom du projet")).toHaveValue("Project Alpha");
     expect(screen.getByLabelText("Description")).toHaveValue("A test project");
     expect(screen.getByLabelText("Statut")).toHaveValue("IN_PROGRESS");
+    expect(screen.getByLabelText("Priorité")).toHaveValue("HIGH");
     expect(
       screen.getByRole("button", { name: "Enregistrer les modifications" }),
     ).toBeInTheDocument();
@@ -144,6 +154,7 @@ describe("ProjectForm", () => {
       description: "A test project",
       status: "IN_PROGRESS",
       createdAt: "2026-01-15T10:00:00",
+      priority: "MEDIUM",
     };
     const handleCancel = vi.fn();
     const user = userEvent.setup();

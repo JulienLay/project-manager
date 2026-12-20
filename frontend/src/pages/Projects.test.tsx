@@ -28,6 +28,7 @@ const mockProjects: Project[] = [
     description: "First test project",
     status: "IN_PROGRESS",
     createdAt: "2026-01-15T10:00:00",
+    priority: "MEDIUM",
   },
   {
     id: 2,
@@ -35,6 +36,7 @@ const mockProjects: Project[] = [
     description: "Second test project",
     status: "PLANNED",
     createdAt: "2026-01-16T10:00:00",
+    priority: "MEDIUM",
   },
 ];
 
@@ -155,6 +157,7 @@ describe("Projects", () => {
       description: "Third test project",
       status: "PLANNED",
       createdAt: "2026-01-17T10:00:00",
+      priority: "MEDIUM",
     });
 
     renderProjects();
@@ -172,6 +175,7 @@ describe("Projects", () => {
         name: "Project Gamma",
         description: "Third test project",
         status: "PLANNED",
+        priority: "MEDIUM",
       });
     });
 
@@ -213,6 +217,7 @@ describe("Projects", () => {
         name: "Project Alpha Updated",
         description: "First test project",
         status: "IN_PROGRESS",
+        priority: "MEDIUM",
       });
     });
 

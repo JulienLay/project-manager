@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import type { Project, ProjectInput, ProjectStatus } from "../../types/Project";
+import type {
+  Project,
+  ProjectInput,
+  ProjectStatus,
+  ProjectPriority,
+} from "../../types/Project";
 
 interface ProjectFormProps {
   project: Project | null;
@@ -12,6 +17,7 @@ function ProjectForm({ project, onSubmit, onCancel }: ProjectFormProps) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<ProjectStatus>("PLANNED");
+  const [priority, setPriority] = useState<ProjectPriority>("MEDIUM");
   const [nameError, setNameError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -19,10 +25,12 @@ function ProjectForm({ project, onSubmit, onCancel }: ProjectFormProps) {
       setName(project.name);
       setDescription(project.description);
       setStatus(project.status);
+      setPriority(project.priority);
     } else {
       setName("");
       setDescription("");
       setStatus("PLANNED");
+      setPriority("MEDIUM");
     }
   }, [project]);
 
@@ -41,12 +49,14 @@ function ProjectForm({ project, onSubmit, onCancel }: ProjectFormProps) {
         name,
         description,
         status,
+        priority,
       });
 
       if (!project) {
         setName("");
         setDescription("");
         setStatus("PLANNED");
+        setPriority("MEDIUM");
       }
     } catch {
       // L'erreur est gérée par le composant parent.
@@ -101,6 +111,21 @@ function ProjectForm({ project, onSubmit, onCancel }: ProjectFormProps) {
           <option value="PLANNED">Planifié</option>
           <option value="IN_PROGRESS">En cours</option>
           <option value="COMPLETED">Terminé</option>
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="priority">Priorité</label>
+        <select
+          id="priority"
+          value={priority}
+          onChange={(event) =>
+            setPriority(event.target.value as ProjectPriority)
+          }
+        >
+          <option value="LOW">Basse</option>
+          <option value="MEDIUM">Moyenne</option>
+          <option value="HIGH">Haute</option>
         </select>
       </div>
 

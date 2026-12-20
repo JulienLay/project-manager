@@ -10,6 +10,7 @@ const mockProject: Project = {
   description: "A test project",
   status: "IN_PROGRESS",
   createdAt: "2026-01-15T10:00:00",
+  priority: "MEDIUM",
 };
 
 describe("ProjectCard", () => {
@@ -56,5 +57,18 @@ describe("ProjectCard", () => {
 
     expect(onDelete).toHaveBeenCalledOnce();
     expect(onDelete).toHaveBeenCalledWith(1);
+  });
+
+  it("should display the project priority", () => {
+    // Given
+    const project = { ...mockProject, priority: "HIGH" as const };
+
+    // When
+    render(
+      <ProjectCard project={project} onEdit={vi.fn()} onDelete={vi.fn()} />,
+    );
+
+    // Then
+    expect(screen.getByText("Priorité : HIGH")).toBeInTheDocument();
   });
 });

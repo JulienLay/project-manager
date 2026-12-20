@@ -1,5 +1,6 @@
 package com.projectmanager.backend.entity;
 
+import com.projectmanager.backend.enums.ProjectPriority;
 import com.projectmanager.backend.enums.ProjectStatus;
 import jakarta.persistence.*;
 
@@ -16,6 +17,9 @@ public class Project {
     private String description;
     @Enumerated(EnumType.STRING)
     private ProjectStatus status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ProjectPriority priority = ProjectPriority.MEDIUM;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -48,6 +52,14 @@ public class Project {
 
     public void setStatus(ProjectStatus status) {
         this.status = status;
+    }
+
+    public ProjectPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(ProjectPriority priority) {
+        this.priority = priority;
     }
 
     public LocalDateTime getCreatedAt() {
