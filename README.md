@@ -217,14 +217,20 @@ SonarQube is used to analyse code quality and monitor:
 
 ## CI/CD
 
-GitHub Actions automates the project verification and container image publishing process.
+GitHub Actions automates project verification on every push to the `main` branch.
 
-The pipeline includes:
+The CI pipeline includes:
 
 - Backend tests and build.
 - Frontend tests and build.
-- Docker image builds.
-- Publishing images to GitHub Container Registry and Amazon ECR.
+
+Docker image publishing is handled separately through a manual workflow trigger on the `main` branch.
+
+The publishing process includes:
+
+- Building backend and frontend Docker images.
+- Publishing images to GitHub Container Registry (GHCR) and Amazon ECR.
+- Tagging images with `latest` and the corresponding commit SHA.
 
 AWS authentication in the GitHub Actions workflow uses OpenID Connect (OIDC), avoiding long-lived AWS access keys in GitHub repository secrets.
 
